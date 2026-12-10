@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' version '8.7.3' }
+
+android {
+    namespace 'com.nexora.mobile'
+    compileSdk 35
+    testBuildType 'cadastroLocal'
+
+    defaultConfig {
+        applicationId 'com.nexora.mobile'
+        minSdk 24
+        targetSdk 35
+        versionCode 5
+        versionName '0.5-integrada'
+        testInstrumentationRunner 'com.nexora.mobile.AdminChecks'
+        resValue 'bool', 'nexora_cadastro_local', 'false'
+        resValue 'bool', 'nexora_celular_usb', 'false'
+        resValue 'string', 'nexora_homologacao_url', ''
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.review'
+        }
+
+        cadastroLocal {
+            initWith debug
+            applicationIdSuffix '.cadastro.github'
+            versionNameSuffix '-cadastro-local'
+            resValue 'bool', 'nexora_cadastro_local', 'true'
+        }
+    }
+}
+
+androidComponents {
+    beforeVariants(selector().withBuildType('release')) { variant ->
+        variant.enable = false
+    }
+}

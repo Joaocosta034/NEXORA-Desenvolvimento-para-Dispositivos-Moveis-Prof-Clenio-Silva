@@ -1,0 +1,11 @@
+.gradle/
+.gradle-local/
+.idea/
+**/build/
+local.properties
+*.iml
+*.apk
+*.jks
+*.keystore
+.env
+.env.*
